@@ -83,10 +83,11 @@ b{ font-weight:500; }
 .c-title{ grid-column:1 / span 7; }
 .c-meta{ grid-column:8 / span 5; }
 
-/* ---------- Header ---------- */
+/* ---------- Header (stays fixed on scroll) ---------- */
+.head{ position:sticky; top:0; z-index:10; background:var(--paper); }
 .top{ padding:var(--lh) var(--m) 0; }
 .top h1{ font-size:inherit; font-weight:400; }
-.labels{ padding:var(--lh) var(--m) 0; color:var(--label); }
+.labels{ padding:var(--lh) var(--m) var(--lh); color:var(--label); }
 
 /* ---------- List ---------- */
 .list{ padding-top:0; }
@@ -168,15 +169,16 @@ body.show-grid .overlay{ display:block; }
   <div class="sub">Reimagining Computing<br>Through Verbs</div>
 </div>
 
+<div class="head">
 <header class="top grid">
   <h1 class="c-title">Parts of Speech: Reimagining Computing Through Verbs</h1>
   <p class="c-meta">Harvard GSD, VIS 2489, Fall 2026</p>
 </header>
 
 <div class="labels grid" aria-hidden="true">
-  <span class="c-name">Student</span>
   <span class="c-verb">Verb</span>
   <span class="c-proj">Project</span>
+</div>
 </div>
 
 <main id="list" class="list"></main>
