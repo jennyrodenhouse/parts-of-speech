@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#360909">
+<meta name="theme-color" content="#ffffff">
 <title>Parts of Speech: Reimagining Computing Through Verbs</title>
 <meta name="description" content="VIS 2489 Parts of Speech, Harvard GSD, Fall 2026. A verb list of computational action, by the class.">
 <style>
@@ -17,19 +17,19 @@
   --lh: 24px;            /* the baseline unit. Every vertical measure is a multiple of this. */
   --m: 24px;             /* page margin */
   --gap: 24px;           /* column gutter */
-  --paper: #360909;      /* maroon ground from the social assets */
-  --ink: #f3e6e6;        /* body text */
+  --paper: #ffffff;
+  --ink: #000000;        /* body text */
   --red: #ff0000;        /* title red */
-  --wordmark: #760707;   /* dim red, so the wordmark sits behind the list */
-  --label: #9f9f9f;
+  --wordmark: #ffc4c4;   /* pale red, so the wordmark sits behind the list */
+  --label: #6b6b6b;
   --hover: #ff0000;      /* fallback row fill, each row overrides it with its verb colour */
-  --on: #360909;
+  --on: #000000;
   --wm-size: min(8.2vh, 5.8vw);
 }
 @media (max-width: 1100px){ :root{ --fs:16px; --lh:22px; --m:16px; --gap:16px; --wm-size:min(8vh, 11vw); } }
 
 *{ box-sizing:border-box; margin:0; padding:0; }
-html{ background:var(--paper); color-scheme:dark; -webkit-text-size-adjust:100%; }
+html{ background:var(--paper); color-scheme:light; -webkit-text-size-adjust:100%; }
 body{
   position:relative;
   font-family:"Terminal Grotesque","Comic Neue","Helvetica Neue",Arial,sans-serif;
@@ -57,7 +57,7 @@ b{ font-weight:700; }
   font-size:var(--wm-size);
   line-height:1.12;
   color:var(--wordmark);
-  mix-blend-mode:screen;
+  mix-blend-mode:multiply;
   pointer-events:none;
   user-select:none;
 }
@@ -105,7 +105,7 @@ a.row{ cursor:pointer; }
 .row::before{
   content:""; position:absolute; inset:0;
   background:var(--c, var(--hover));
-  mix-blend-mode:lighten;   /* keeps the verb colour true; the wordmark shows through where its red is brighter */
+  mix-blend-mode:multiply;   /* keeps the verb colour true; the wordmark darkens through the fill */
   opacity:0;
   pointer-events:none;
 }
@@ -132,7 +132,7 @@ a.row{ cursor:pointer; }
   .top{ padding-bottom:var(--lh); }
 }
 @media (max-width: 699px){
-  .row{ border-top:1px solid rgba(243,230,230,.16); }
+  .row{ border-top:1px solid rgba(0,0,0,.14); }
   .row:first-child{ border-top-color:transparent; }
 }
 @media (max-width: 1100px) and (min-width: 700px){
@@ -541,7 +541,7 @@ function onColor(hex) {
   const n = parseInt(hex.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map(v => {
     v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
   const L = 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
-  return L > 0.2 ? '#360909' : '#f3e6e6';
+  return L > 0.2 ? '#000000' : '#ffffff';
 }
 const list = document.getElementById('list');
 const frag = document.createDocumentFragment();
