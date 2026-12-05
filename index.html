@@ -13,91 +13,91 @@
 
 
 :root{
-  --paper:#fff; --ink:#000; --red:#f00; --label:#000;
-  --big: clamp(34px, 3.9vw, 56px);     /* verbs and wordmark */
-  --pitch: calc(var(--big) * 1.09);    /* one verb row. The baseline unit. */
-  --m: 6.6vw;                          /* side margin */
-  --small: 14px;
+  --paper:#fff; --ink:#000; --red:#f00; --plum:#6f2160;
+  --big: clamp(34px, 4.5vw, 65px);     /* verbs and titles */
+  --pitch: calc(var(--big) * .94);     /* one line */
+  --pad: clamp(24px, 3.4vw, 48px);
 }
 *{ box-sizing:border-box; margin:0; padding:0; }
-html{ background:var(--paper); color-scheme:light; -webkit-text-size-adjust:100%; }
+html{ background:var(--paper); -webkit-text-size-adjust:100%; }
 body{
-  font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  font-size:var(--small); line-height:1.3; letter-spacing:-.005em;
+  font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.4;
   color:var(--ink); -webkit-font-smoothing:antialiased;
 }
-a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-align:inherit; letter-spacing:inherit; }
+a{ color:inherit; }
 ::selection{ background:var(--red); color:#fff; }
 
-/* ---------- Wordmark: fixed, red, sits over the list ---------- */
-.wm{
-  position:fixed; left:0; right:0; z-index:20; pointer-events:none; text-align:center;
-  font-family:"Terminal Grotesque",sans-serif; font-weight:400;
-  font-size:var(--big); line-height:var(--pitch); color:var(--red);
-}
-.wm.top{ top:calc(var(--pitch) * .35); }
-.wm.bottom{ bottom:calc(var(--pitch) * .45); }
+/* ---------- Left half: titles and verb list ---------- */
+.big{ font-family:"Terminal Grotesque",sans-serif; font-weight:400; font-size:var(--big); line-height:var(--pitch); letter-spacing:-.011em; text-align:center; }
+.title{ position:fixed; left:0; width:50vw; z-index:20; color:var(--red); display:block; }
+.title.top{ top:0; height:calc(var(--pitch) * 1.55); padding-top:calc(var(--pitch) * .55); background:var(--paper); }
+.title.bottom{ bottom:calc(var(--pitch) * .6); }
+.title:hover span, .title.on span{ text-decoration:underline; text-decoration-thickness:.06em; text-underline-offset:.14em; }
+.title:focus-visible{ outline:1px solid var(--red); outline-offset:-1px; }
 
-/* ---------- Corner notes: fixed, on white chips ---------- */
-.note{ position:fixed; z-index:15; bottom:calc(var(--pitch) * .45); background:var(--paper); padding:2px 6px; line-height:1.3; }
-.note.l{ left:var(--m); margin-left:-6px; }
-.note.r{ right:var(--m); margin-right:-6px; text-align:right; }
-.note a{ text-decoration:underline; text-underline-offset:2px; }
-.note a:hover{ color:var(--red); }
+.list{ width:50vw; padding:calc(var(--pitch) * 1.55) 0 calc(var(--pitch) * 3.4); }
+.verb{ display:block; width:100%; padding:0; color:var(--c, var(--ink)); overflow-wrap:anywhere; }
+.verb:hover span, .verb.on span{ text-decoration:underline; text-decoration-thickness:.06em; text-underline-offset:.14em; }
+.verb:focus-visible{ outline:1px solid var(--ink); outline-offset:-1px; }
+.verb .alt{ color:var(--c2, inherit); }
 
-/* ---------- List: name | verb (centered) | definition | project ---------- */
-.list{ padding:calc(var(--pitch) * 3.1) 0 calc(var(--pitch) * 4.5); }
-.row{ display:block; }
-.row:focus-visible{ outline:1px solid var(--ink); outline-offset:-1px; }
-.line{
-  display:grid; grid-template-columns:27.4vw 1fr 13.5vw 12.4vw; column-gap:1.5vw; align-items:start;
-  padding:0 var(--m) calc(var(--pitch) * .4);
+/* ---------- Right half: plum panel ---------- */
+.panel{
+  position:fixed; top:0; right:0; width:50vw; height:100vh; background:var(--plum); color:#fff; z-index:30;
+  display:flex; flex-direction:column;
 }
-.c-name, .c-def, .c-proj{ padding-top:calc((var(--pitch) - 1.3em) / 2); }
-.c-def, .c-proj{ font-size:12px; line-height:1.3; }
-.c-def p, .c-proj p{ margin:0; }
-.arrow{ display:inline-block; margin-left:.3em; }
-.row:hover .c-name{ text-decoration:underline; text-underline-offset:2px; }
-.c-verb{
-  font-family:"Terminal Grotesque",sans-serif; font-weight:400; text-align:center;
-  font-size:var(--big); line-height:var(--pitch); color:var(--c, var(--ink));
-  overflow-wrap:anywhere;
-}
-.c-verb.long{ font-size:calc(var(--big) * .42); line-height:1.15; padding:.35em 0; }
-.c-verb .alt{ color:var(--c2, inherit); }
-.c-def i, .c-proj i{ font-style:italic; }
+.pbody{ flex:1; overflow-y:auto; padding:var(--pad) var(--pad) calc(var(--pad) * 1.5); }
+.pbody:empty{ visibility:hidden; }
+.close{ display:none; position:absolute; top:12px; right:var(--pad); z-index:2; padding:4px 0; text-decoration:underline; text-underline-offset:2px; }
+.panel.open .close{ display:block; }
+.pnotes{ display:flex; justify-content:space-between; gap:24px; padding:14px var(--pad) 16px; font-size:13px; line-height:1.3; opacity:.85; }
+.pnotes a{ text-underline-offset:2px; }
 
-/* ---------- Narrow: everything stacks ---------- */
+.k{ display:block; font-size:12px; letter-spacing:.04em; text-transform:uppercase; opacity:.7; margin-bottom:6px; }
+.who{ font-size:16px; margin-bottom:calc(var(--pitch) * .15); }
+.pverb{ font-family:"Terminal Grotesque",sans-serif; font-weight:400; font-size:clamp(30px, 3.4vw, 49px); line-height:1; letter-spacing:-.011em; margin-bottom:6px; overflow-wrap:anywhere; }
+.pverb-full{ font-size:13px; opacity:.75; margin-bottom:8px; }
+.sec{ margin-top:calc(var(--pitch) * .5); max-width:62ch; }
+.sec p, .course p{ margin:0 0 .9em; }
+.sec i, .course i{ font-style:italic; }
+.visit{ display:inline-block; margin-top:calc(var(--pitch) * .4); text-decoration:underline; text-underline-offset:3px; }
+.course{ max-width:62ch; }
+.course h2{ font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; opacity:.7; margin-bottom:calc(var(--pitch) * .3); }
+
+/* ---------- Narrow: titles scroll with the page, the panel opens over everything ---------- */
 @media (max-width:900px){
-  .wm.top, .wm.bottom{ position:static; padding:0 var(--m); }
-  .wm.top{ padding-top:20px; }
-  .wm.bottom{ padding-bottom:20px; }
-  .note{ position:static; display:block; padding:0 var(--m) 8px; margin:0; text-align:center; background:none; }
-  .list{ padding:calc(var(--pitch) * 1.2) 0 calc(var(--pitch) * 1); }
-  .row{ border-top:1px solid rgba(0,0,0,.14); }
-  .line{ display:flex; flex-direction:column; align-items:stretch; padding:8px var(--m) 20px; }
-  .c-name{ order:2; padding:2px 0 0; text-align:center; }
-  .c-verb{ order:1; }
-  .c-def{ order:3; } .c-proj{ order:4; }
-  .c-def, .c-proj{ font-size:14px; padding-top:12px; }
+  .title{ position:static; width:100%; }
+  .title.top{ height:auto; padding:20px 16px 8px; background:none; }
+  .title.bottom{ padding:8px 16px 28px; }
+  .list{ width:auto; padding:8px 16px; }
+  .panel{ width:100vw; height:100dvh; transform:translateX(100%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; }
+  .panel.open{ transform:none; visibility:visible; transition:transform .25s ease; }
+  .close{ top:14px; }
+  .pbody{ padding-top:52px; }
 }
 </style>
 </head>
 <body>
 
-<div class="wm top" aria-hidden="true">Parts<br>of Speech</div>
-
+<button class="title top big" id="t-top" aria-label="Parts of Speech, course description"><span>Parts of Speech</span></button>
 <main id="list" class="list"></main>
+<button class="title bottom big" id="t-bot" aria-label="Reimagining Computing Through Verbs, course description"><span>Reimagining Computing<br>Through Verbs</span></button>
 
-<div class="wm bottom"><span class="sr" style="position:absolute;left:-9999px">Reimagining Computing Through Verbs</span><span aria-hidden="true">Reimagining Computing<br>Through Verbs</span></div>
-<div class="note l">Harvard GSD, VIS 2489, Fall 2026</div>
-<div class="note r">Typeface: <a href="https://fontsinuse.com/typefaces/40938/terminal-grotesque" target="_blank" rel="noopener">Terminal Grotesque</a></div>
+<aside class="panel" id="panel" aria-live="polite">
+  <button class="close" id="close">Close</button>
+  <div class="pbody" id="pbody"></div>
+  <div class="pnotes">
+    <span>Harvard GSD, VIS 2489, Fall 2026</span>
+    <span>Typeface: <a href="https://fontsinuse.com/typefaces/40938/terminal-grotesque" target="_blank" rel="noopener">Terminal Grotesque</a></span>
+  </div>
+</aside>
 
 <script>
 /* ------------------------------------------------------------------
    STUDENTS
-   Add a project URL to the "link" field of any entry and the whole row
-   becomes a link to that site. Leave it as "" for no link.
+   Add a project URL to the "link" field of any entry and a "Visit
+   project" link appears in that student's panel. Leave it "" for none.
    Definition and project fields accept light HTML (<i>, <b>).
 ------------------------------------------------------------------- */
 const STUDENTS = [
@@ -440,27 +440,66 @@ const STUDENTS = [
  }
 ];
 
-const list = document.getElementById('list');
+const COURSE = [
+"Every interface is built from actions. We boot, click, swipe, friend, and cancel; each verb carries a history and a worldview about who and what computing is for. With large language models (LLMs) and text-to-form tools, a word can call a world into being in seconds, so choosing how to order a few letters is also a way of building one. Shouting in ALL CAPS breaks into more tokens, so it costs more to compute. The words a designer reaches for carry real weight, now measured in energy and dollars.",
+"Action is also a way of making space. Architecture has long issued its own verbs: a handle says push or pull, a threshold says enter, and a corridor says keep going. Interfaces do the same work in another material, teaching the hand what to perform and the body where to be. This seminar takes verbs as its subject, studying how form and time direct a person to act.",
+"Through lectures, discussions, and hands-on experimentation, the first half of the seminar will focus on the current verbs of computing and the field's role in inventing, standardizing, and teaching them. Each week will examine one verb, in the manner of Raymond Williams's Keywords and Vilém Flusser's Gestures. Sessions pair each verb with key texts from design and architectural theory, tracing the word's etymology, the metaphors that shape how a user perceives it, and the way it changes across scale and context.",
+"In the second half of the term, students will interrogate the worlds those actions build, who built them, and what was left out, establishing their own critical perspective. Each student will propose a new verb, drawn from their own research interests, and treat it as a score to be enacted, after Richard Serra's Verb List. They will then reimagine computing through it, following the word across scales, from the screen to the object to the building to the city, the landscape, and the planet. Final review comprises an interactive demo built in Figma or Unity, a visual research catalog of the verb, and a one-page proposal that situates it within the seminar's history and critique.",
+"The seminar pairs interaction design theory with practical workshops in Figma, Unity, and generative LLMs. Students will be introduced to UI/UX practice, representational strategies, and the fundamentals of visual communication, including typography, color, and principles of time and motion design, built through exercises translating verbs into compositional, interactive studies. No prior UI/UX or programming experience is required. The seminar welcomes students from every background interested in what verbs can teach us about how we understand, represent, and design digital and physical space."
+];
+
+const $ = id => document.getElementById(id);
+const list = $('list'), panel = $('panel'), pbody = $('pbody');
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const label = v => /^Verbs that start/.test(v) ? 'Pute' : v;
+
+/* Left: one button per verb */
 const frag = document.createDocumentFragment();
 for (const s of STUDENTS) {
-  const el = document.createElement(s.link ? 'a' : 'article');
-  el.className = 'row';
-  if (s.link) { el.href = s.link; el.target = '_blank'; el.rel = 'noopener'; }
-  else el.tabIndex = 0;
-  if (s.color) el.style.setProperty('--c', s.color);
-  if (s.color2) el.style.setProperty('--c2', s.color2);
-  const verb = s.color2 ? s.verb.replace(/\((.+)\)/, '(<span class="alt">$1</span>)') : s.verb;
-  el.innerHTML =
-    '<div class="line">' +
-      '<div class="c-name">' + s.name + (s.link ? '<span class="arrow" aria-hidden="true">↗</span>' : '') + '</div>' +
-      '<div class="c-verb' + (s.verb.length > 16 ? ' long' : '') + '">' + verb + '</div>' +
-      '<div class="c-def"><p>' + (s.definition || '') + '</p></div>' +
-      '<div class="c-proj"><p>' + (s.project || '') + '</p></div>' +
-    '</div>';
-  frag.appendChild(el);
+  s.id = slug(s.name);
+  const b = document.createElement('button');
+  b.className = 'verb big'; b.dataset.id = s.id;
+  if (s.color) b.style.setProperty('--c', s.color);
+  if (s.color2) b.style.setProperty('--c2', s.color2);
+  const v = label(s.verb);
+  b.innerHTML = '<span>' + (s.color2 ? v.replace(/\((.+)\)/, '(<span class="alt">$1</span>)') : v) + '</span>';
+  b.setAttribute('aria-label', v + ', ' + s.name);
+  frag.appendChild(b);
 }
 list.appendChild(frag);
 
+/* Right: panel content */
+function show(id){
+  document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
+  if (id === 'course') {
+    pbody.innerHTML = '<div class="course"><h2>Course description</h2>' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
+    $('t-top').classList.add('on'); $('t-bot').classList.add('on');
+  } else {
+    const s = STUDENTS.find(x => x.id === id); if (!s) return clear();
+    const v = label(s.verb);
+    pbody.innerHTML =
+      '<div class="who">' + s.name + '</div>' +
+      '<h2 class="pverb">' + v + '</h2>' +
+      (v !== s.verb ? '<div class="pverb-full">' + s.verb + '</div>' : '') +
+      '<div class="sec"><span class="k">Definition</span><p>' + (s.definition || '') + '</p></div>' +
+      '<div class="sec"><span class="k">Project</span><p>' + (s.project || '') + '</p>' +
+      (s.link ? '<a class="visit" href="' + s.link + '" target="_blank" rel="noopener">Visit project ↗</a>' : '') + '</div>';
+    list.querySelector('[data-id="' + id + '"]').classList.add('on');
+  }
+  pbody.scrollTop = 0; panel.classList.add('open');
+}
+function clear(){
+  document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
+  pbody.innerHTML = ''; panel.classList.remove('open');
+}
+function go(id){ id ? (history.replaceState(null, '', '#' + id), show(id)) : (history.replaceState(null, '', location.pathname), clear()); }
+
+list.addEventListener('click', e => { const b = e.target.closest('.verb'); if (b) go(b.classList.contains('on') ? '' : b.dataset.id); });
+for (const t of [$('t-top'), $('t-bot')]) t.addEventListener('click', () => go(t.classList.contains('on') ? '' : 'course'));
+$('close').addEventListener('click', () => go(''));
+addEventListener('keydown', e => { if (e.key === 'Escape') go(''); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); h ? show(h) : clear(); });
+if (location.hash.length > 1) show(location.hash.slice(1));
 </script>
 </body>
 </html>
