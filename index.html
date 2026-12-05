@@ -44,7 +44,8 @@ a{ color:inherit; }
 
 /* ---------- Right half: plum panel ---------- */
 .panel{
-  position:fixed; top:0; right:0; width:50vw; height:100vh; background:var(--plum); color:#fff; z-index:30;
+  position:fixed; top:0; right:0; width:50vw; height:100vh; background:var(--bg, var(--plum)); color:var(--fg, #fff); z-index:30;
+  transition:background-color .2s ease, color .2s ease;
   display:flex; flex-direction:column;
 }
 .pbody{ flex:1; overflow-y:auto; padding:var(--pad) var(--pad) calc(var(--pad) * 1.5); }
@@ -451,6 +452,15 @@ const COURSE = [
 const $ = id => document.getElementById(id);
 const list = $('list'), panel = $('panel'), pbody = $('pbody');
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function onColor(hex){
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => {
+    v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.2 ? '#000' : '#fff';
+}
+function tint(hex){
+  if (hex) { panel.style.setProperty('--bg', hex); panel.style.setProperty('--fg', onColor(hex)); }
+  else { panel.style.removeProperty('--bg'); panel.style.removeProperty('--fg'); }
+}
 const label = v => /^Verbs that start/.test(v) ? 'Pute' : v;
 
 /* Left: one button per verb */
@@ -473,10 +483,10 @@ function show(id){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
   if (id === 'course') {
     pbody.innerHTML = '<div class="course"><h2>Course description</h2>' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
-    $('t-top').classList.add('on'); $('t-bot').classList.add('on');
+    $('t-top').classList.add('on'); $('t-bot').classList.add('on'); tint('');
   } else {
     const s = STUDENTS.find(x => x.id === id); if (!s) return clear();
-    const v = label(s.verb);
+    const v = label(s.verb); tint(s.color);
     pbody.innerHTML =
       '<div class="who">' + s.name + '</div>' +
       '<h2 class="pverb">' + v + '</h2>' +
@@ -490,7 +500,7 @@ function show(id){
 }
 function clear(){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
-  pbody.innerHTML = ''; panel.classList.remove('open');
+  pbody.innerHTML = ''; panel.classList.remove('open'); tint('');
 }
 function go(id){ id ? (history.replaceState(null, '', '#' + id), show(id)) : (history.replaceState(null, '', location.pathname), clear()); }
 
