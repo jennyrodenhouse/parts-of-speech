@@ -485,7 +485,7 @@ function show(id){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
   if (id === 'course') {
     pbody.innerHTML = '<div class="course"><h2>Course description</h2>' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
-    $('t-top').classList.add('on'); $('t-bot').classList.add('on'); tint('');
+    $('t-top').classList.add('on'); $('t-bot').classList.add('on'); tint('#ff0000');
   } else {
     const s = STUDENTS.find(x => x.id === id); if (!s) return clear();
     const v = label(s.verb); tint(s.color);
