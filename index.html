@@ -505,8 +505,6 @@ let show = function(id){
     const v = label(s.verb); tint(s.color);
     pcontent.innerHTML =
       '<div class="who">' + s.name + '</div>' +
-      '<h2 class="pverb">' + v + '</h2>' +
-      (v !== s.verb ? '<div class="pverb-full">' + s.verb + '</div>' : '') +
       '<div class="sec"><p>' + v + ': ' + (s.definition || '') + '</p></div>' +
       '<div class="sec"><p>' + (s.project || '') + '</p>' +
       (s.link ? '<a class="visit" href="' + s.link + '" target="_blank" rel="noopener">Visit project ↗</a>' : '') + '</div>';
