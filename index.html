@@ -37,7 +37,7 @@ a{ color:inherit; }
 .title:focus-visible{ outline:1px solid var(--red); outline-offset:-1px; }
 
 .list{ width:50vw; padding:calc(var(--pitch) * 1.55) 0 calc(var(--pitch) * 3.4); }
-.verb{ display:block; width:100%; padding:0; color:var(--c, var(--ink)); overflow-wrap:anywhere; }
+.verb{ display:block; width:fit-content; max-width:100%; margin:0 auto; padding:0; color:var(--c, var(--ink)); overflow-wrap:anywhere; }
 .verb:hover span, .verb.on span{ text-decoration:underline; text-decoration-thickness:.06em; text-underline-offset:.14em; }
 .verb:focus-visible{ outline:1px solid var(--ink); outline-offset:-1px; }
 .verb .alt{ color:var(--c2, inherit); }
@@ -73,6 +73,7 @@ a{ color:inherit; }
   .title.top{ height:auto; padding:20px 16px 8px; background:none; }
   .title.bottom{ padding:8px 16px 28px; }
   .list{ width:auto; padding:8px 16px; }
+  .verb{ width:100%; }
   .panel{ width:100vw; height:100dvh; transform:translateX(100%); visibility:hidden; transition:transform .25s ease, visibility 0s .25s; }
   .panel.open{ transform:none; visibility:visible; transition:transform .25s ease; }
   .panel.open .close{ display:block !important; }
@@ -481,7 +482,7 @@ for (const s of STUDENTS) {
 list.appendChild(frag);
 
 /* Right: panel content */
-function show(id){
+let show = function(id){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
   if (id === 'course') {
     pbody.innerHTML = '<div class="course"><h2>Course description</h2>' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
@@ -500,18 +501,37 @@ function show(id){
   }
   pbody.scrollTop = 0; panel.classList.add('open');
 }
-function clear(){
+let clear = function(){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
   pbody.innerHTML = ''; panel.classList.remove('open'); tint('');
 }
-function go(id){ id ? (history.replaceState(null, '', '#' + id), show(id)) : (history.replaceState(null, '', location.pathname), clear()); }
+let pinned = '', timer;
+function go(id){
+  pinned = id;
+  id ? (history.replaceState(null, '', '#' + id), show(id)) : (history.replaceState(null, '', location.pathname), clear());
+}
+const canHover = matchMedia('(hover:hover)').matches;
+function settle(){ clearTimeout(timer); timer = setTimeout(() => pinned ? show(pinned) : clear(), 120); }
+function preview(id){ clearTimeout(timer); if (id !== shown) show(id); }
+let shown = '';
+const _show = show; show = id => { shown = id; _show(id); };
+const _clear = clear; clear = () => { shown = ''; _clear(); };
 
-list.addEventListener('click', e => { const b = e.target.closest('.verb'); if (b) go(b.classList.contains('on') ? '' : b.dataset.id); });
-for (const t of [$('t-top'), $('t-bot')]) t.addEventListener('click', () => go(t.classList.contains('on') ? '' : 'course'));
+list.addEventListener('click', e => { const b = e.target.closest('.verb'); if (b) go(pinned === b.dataset.id ? '' : b.dataset.id); });
+for (const t of [$('t-top'), $('t-bot')]) t.addEventListener('click', () => go(pinned === 'course' ? '' : 'course'));
 $('close').addEventListener('click', () => go(''));
 addEventListener('keydown', e => { if (e.key === 'Escape') go(''); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); h ? show(h) : clear(); });
-if (location.hash.length > 1) show(location.hash.slice(1));
+addEventListener('hashchange', () => { const h = location.hash.slice(1); pinned = h; h ? show(h) : clear(); });
+if (location.hash.length > 1) { pinned = location.hash.slice(1); show(pinned); }
+
+/* Hover a verb or a title to preview it on the right; click to pin it. */
+if (canHover) {
+  list.addEventListener('mouseover', e => { const b = e.target.closest('.verb'); b ? preview(b.dataset.id) : settle(); });
+  list.addEventListener('mouseleave', settle);
+  for (const t of [$('t-top'), $('t-bot')]) { t.addEventListener('mouseenter', () => preview('course')); t.addEventListener('mouseleave', settle); }
+  panel.addEventListener('mouseenter', () => clearTimeout(timer));
+  panel.addEventListener('mouseleave', settle);
+}
 </script>
 </body>
 </html>
