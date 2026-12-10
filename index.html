@@ -48,12 +48,11 @@ a{ color:inherit; }
   transition:background-color .2s ease, color .2s ease;
   display:flex; flex-direction:column;
 }
-.pbody{ flex:1; overflow-y:auto; padding:var(--pad) var(--pad) calc(var(--pad) * 1.5); }
-.pbody:empty{ visibility:hidden; }
+.pbody{ flex:1; overflow-y:auto; display:flex; flex-direction:column; padding:var(--pad); }
 .pbody{ scrollbar-width:thin; scrollbar-color:currentColor transparent; overscroll-behavior:auto; }
 .close{ display:none !important; position:absolute; top:12px; right:var(--pad); z-index:2; padding:4px 0; text-decoration:underline; text-underline-offset:2px; }
 .panel.open .close{ display:block; }
-.pnotes{ display:flex; justify-content:space-between; gap:24px; padding:14px var(--pad) 16px; font-size:13px; line-height:1.3; opacity:.85; }
+.pnotes{ display:flex; justify-content:space-between; gap:24px; margin-top:auto; padding-top:calc(var(--pitch) * .8); font-size:13px; line-height:1.3; opacity:.85; }
 .pnotes a{ text-underline-offset:2px; }
 
 .k{ display:block; font-size:12px; letter-spacing:.04em; text-transform:uppercase; opacity:.7; margin-bottom:6px; }
@@ -65,7 +64,6 @@ a{ color:inherit; }
 .sec i, .course i{ font-style:italic; }
 .visit{ display:inline-block; margin-top:calc(var(--pitch) * .4); text-decoration:underline; text-underline-offset:3px; }
 .course{ max-width:62ch; }
-.course h2{ font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; opacity:.7; margin-bottom:calc(var(--pitch) * .3); }
 
 /* ---------- Narrow: titles scroll with the page, the panel opens over everything ---------- */
 @media (max-width:900px){
@@ -90,10 +88,12 @@ a{ color:inherit; }
 
 <aside class="panel" id="panel" aria-live="polite">
   <button class="close" id="close">Close</button>
-  <div class="pbody" id="pbody"></div>
-  <div class="pnotes">
-    <span>Harvard GSD, VIS 2489, Fall 2026</span>
-    <span>Typeface: <a href="https://fontsinuse.com/typefaces/40938/terminal-grotesque" target="_blank" rel="noopener">Terminal Grotesque</a></span>
+  <div class="pbody" id="pbody">
+    <div id="pcontent"></div>
+    <div class="pnotes">
+      <span>Harvard GSD, VIS 2489, Fall 2026</span>
+      <span>Typeface: <a href="https://fontsinuse.com/typefaces/40938/terminal-grotesque" target="_blank" rel="noopener">Terminal Grotesque</a></span>
+    </div>
   </div>
 </aside>
 
@@ -453,7 +453,7 @@ const COURSE = [
 ];
 
 const $ = id => document.getElementById(id);
-const list = $('list'), panel = $('panel'), pbody = $('pbody');
+const list = $('list'), panel = $('panel'), pbody = $('pbody'), pcontent = $('pcontent');
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function onColor(hex){
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(v => {
@@ -485,12 +485,12 @@ list.appendChild(frag);
 let show = function(id){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
   if (id === 'course') {
-    pbody.innerHTML = '<div class="course"><h2>Course description</h2>' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
+    pcontent.innerHTML = '<div class="course">' + COURSE.map(p => '<p>' + p + '</p>').join('') + '</div>';
     $('t-top').classList.add('on'); $('t-bot').classList.add('on'); tint('#ff0000');
   } else {
     const s = STUDENTS.find(x => x.id === id); if (!s) return clear();
     const v = label(s.verb); tint(s.color);
-    pbody.innerHTML =
+    pcontent.innerHTML =
       '<div class="who">' + s.name + '</div>' +
       '<h2 class="pverb">' + v + '</h2>' +
       (v !== s.verb ? '<div class="pverb-full">' + s.verb + '</div>' : '') +
@@ -503,7 +503,7 @@ let show = function(id){
 }
 let clear = function(){
   document.querySelectorAll('.verb.on, .title.on').forEach(n => n.classList.remove('on'));
-  pbody.innerHTML = ''; panel.classList.remove('open'); tint('');
+  pcontent.innerHTML = ''; panel.classList.remove('open'); tint('');
 }
 let pinned = '', timer;
 function go(id){
