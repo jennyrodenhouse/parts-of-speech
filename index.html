@@ -528,8 +528,8 @@ let shown = '';
 const _show = show; show = id => { shown = id; _show(id); };
 const _clear = clear; clear = () => { shown = ''; _clear(); };
 
-list.addEventListener('click', e => { const b = e.target.closest('.verb'); if (b) go(pinned === b.dataset.id ? '' : b.dataset.id); });
-for (const t of [$('t-top'), $('t-bot')]) t.addEventListener('click', () => go(pinned === 'course' ? '' : 'course'));
+list.addEventListener('click', e => { const b = e.target.closest('.verb'); if (b) go(b.dataset.id); });
+for (const t of [$('t-top'), $('t-bot')]) t.addEventListener('click', () => go('course'));
 $('close').addEventListener('click', () => go(''));
 addEventListener('keydown', e => { if (e.key === 'Escape') go(''); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); pinned = h; h ? show(h) : clear(); });
